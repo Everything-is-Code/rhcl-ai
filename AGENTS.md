@@ -79,6 +79,26 @@ Key entry points: `MigrationService` / `ThreeScaleService` (gateforge) · `inter
 
 Repo-specific rules in `.cursor/rules/` (`gateforge-java.mdc`, `3scaleextract-go.mdc`, `rhcl-global.mdc`). Per-stack conventions also in each repo README.
 
+### GateForge backend logging (JBoss Logging)
+
+Use `org.jboss.logging.Logger` — not `java.util.logging` (`LOG.log(Level.*, …)` or `Level.FINE`).
+
+| Do | Don't |
+|----|-------|
+| `LOG.warnf(e, "Failed for %s", id)` | `LOG.warn("Failed for " + id, e)` (string concat) |
+| `LOG.debugf(e, "CRD %s/%s", ns, name)` | `LOG.log(Level.FINE, "CRD " + ns + "/" + name, e)` |
+| Pass the exception as the **first** arg to `*f` methods | `LOG.warnf("… %s", e.getMessage())` (drops stack trace) |
+| Sanitize user-controlled values before logging | Raw REST params, URLs, secret-derived names in log lines |
+
+**Log injection:** strip `\r` and `\n` from untrusted values — `LogSanitizer.sanitize(value)` in GateForge (`io.gateforge.util.LogSanitizer`).
+
+```java
+LOG.debugf(e, "Failed to load product CRD %s/%s",
+    LogSanitizer.sanitize(namespace), LogSanitizer.sanitize(name));
+```
+
+**Exception handling:** log recoverable failures instead of empty `catch`; prefer specific types (`JsonProcessingException`, `IllegalArgumentException`) over bare `catch (Exception e)` when the failure mode is known. Test through public APIs — avoid reflection on private methods.
+
 ## Testing philosophy
 
 **Mock at the boundary, not the code under test.**
