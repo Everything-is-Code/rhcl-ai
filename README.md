@@ -9,7 +9,7 @@ Central repository for the **Red Hat Connectivity Link (RHCL)** program: **3scal
 | Repo | Role |
 |------|-----|
 | [3scaleextract](https://github.com/Everything-is-Code/3scaleextract) | Hybrid export, lab seed, visualize |
-| [gateforge](https://github.com/Everything-is-Code/gateforge) | Migration platform (Quarkus + Angular) |
+| [apishift](https://github.com/Everything-is-Code/apishift) | Migration platform (Quarkus + Angular) |
 | **rhcl-ai** (this repo) | Cross-cutting docs, Cursor rules/skills, GitHub templates |
 
 ## Recommended workspace layout
@@ -17,7 +17,7 @@ Central repository for the **Red Hat Connectivity Link (RHCL)** program: **3scal
 ```
 rhcl/
 ├── 3scaleextract/
-├── gateforge/
+├── apishift/
 └── rhcl-ai/          ← this repo
 ```
 
@@ -34,7 +34,7 @@ Summary:
    # Windows / no symlink: ./rhcl-ai/scripts/sync-cursor-config.sh
    ```
 3. Open the **`rhcl/`** folder in Cursor (not a single subrepo).
-4. Verify rules in **Settings → Rules** (`rhcl-global`, `gateforge-java`, `3scaleextract-go`).
+4. Verify rules in **Settings → Rules** (`rhcl-global`, `apishift-java`, `3scaleextract-go`).
 
 See [AGENTS.md](AGENTS.md) (primary agent guide) and [CLAUDE.md](CLAUDE.md) (Claude Code).
 
@@ -54,8 +54,8 @@ git clone https://github.com/Everything-is-Code/rhcl-ai.git
 | 3scale → CL mapping | [docs/architecture/3scale-to-cl-mapping.md](docs/architecture/3scale-to-cl-mapping.md) |
 | **Cursor setup** | [docs/ai/cursor-setup.md](docs/ai/cursor-setup.md) |
 | **Agent governance** | [docs/ai/agent-governance.md](docs/ai/agent-governance.md) |
-| LangChain4j / AI | [docs/ai/gateforge-langchain4j.md](docs/ai/gateforge-langchain4j.md) |
-| MCP tools | [docs/ai/mcp-tools-gateforge.md](docs/ai/mcp-tools-gateforge.md) |
+| LangChain4j / AI | [docs/ai/apishift-langchain4j.md](docs/ai/apishift-langchain4j.md) |
+| MCP tools | [docs/ai/mcp-tools-apishift.md](docs/ai/mcp-tools-apishift.md) |
 | Local lab | [docs/workflows/local-lab-setup.md](docs/workflows/local-lab-setup.md) |
 | Seed → migrate pipeline | [docs/workflows/seed-export-visualize-migrate.md](docs/workflows/seed-export-visualize-migrate.md) |
 
@@ -65,7 +65,7 @@ Copy from [`templates/github/`](templates/github/) into each repo:
 
 ```bash
 cp -r templates/github/.github ../3scaleextract/
-cp -r templates/github/.github ../gateforge/
+cp -r templates/github/.github ../apishift/
 ```
 
 ## Program milestones
@@ -73,7 +73,7 @@ cp -r templates/github/.github ../gateforge/
 | Milestone | Goal |
 |-----------|------|
 | **M1 — Test foundation** | CI runs tests; minimum coverage on critical paths |
-| **M2 — Integration offline** | GateForge imports export v1 |
+| **M2 — Integration offline** | ApiShift imports export v1 |
 | **M3 — E2E lab** | Documented and automatable seed→export→migrate pipeline |
 
 ## License

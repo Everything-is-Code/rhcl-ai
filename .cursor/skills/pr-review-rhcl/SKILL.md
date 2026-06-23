@@ -1,6 +1,6 @@
 ---
 name: pr-review-rhcl
-description: Review PRs for the RHCL program (3scaleextract, gateforge). Use for code review, before merge, or when reviewing 3scale to Connectivity Link migration PRs.
+description: Review PRs for the RHCL program (3scaleextract, apishift). Use for code review, before merge, or when reviewing 3scale to Connectivity Link migration PRs.
 ---
 
 # PR Review — RHCL
@@ -21,7 +21,7 @@ description: Review PRs for the RHCL program (3scaleextract, gateforge). Use for
 - Seed/export does not break `schema_version: "1.0"`.
 - Admin API HTTP errors handled explicitly.
 
-### gateforge
+### apishift
 - `mvn test` passes in `backend/`.
 - `MigrationService` changes include OIDC placeholder warning cases.
 - Frontend: specs not stale; `ApiService` mocked in component tests.

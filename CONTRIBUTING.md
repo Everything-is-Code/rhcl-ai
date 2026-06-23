@@ -12,7 +12,7 @@ This repo is the **source of truth** for AI context, cross-cutting documentation
 
 - Architecture docs and contracts (export schema, mapping)
 - Cursor rules and skills
-- GitHub templates to copy into `3scaleextract` and `gateforge`
+- GitHub templates to copy into `3scaleextract` and `apishift`
 
 ## Product code
 

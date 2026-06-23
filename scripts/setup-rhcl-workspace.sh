@@ -19,7 +19,7 @@ clone_if_missing() {
 
 echo "RHCL workspace root: $WORKSPACE"
 clone_if_missing "3scaleextract"
-clone_if_missing "gateforge"
+clone_if_missing "apishift"
 
 if [[ ! -d "$WORKSPACE/rhcl-ai/.git" ]]; then
   if [[ "$ROOT" != "$WORKSPACE/rhcl-ai" ]]; then
@@ -39,7 +39,7 @@ cat <<EOF
 
 Done. Next steps:
   1. Open folder '$WORKSPACE' in Cursor
-  2. Verify rules in Settings -> Rules (rhcl-global, gateforge-java, 3scaleextract-go)
+  2. Verify rules in Settings -> Rules (rhcl-global, apishift-java, 3scaleextract-go)
   3. Read AGENTS.md and docs/ai/cursor-setup.md
 
 EOF

@@ -21,7 +21,7 @@ flowchart TB
         Files[products/ backends/ applications/]
     end
 
-    subgraph forge [gateforge]
+    subgraph forge [apishift]
         Live[ThreeScaleService live API]
         Import[Import export offline - planned]
         Analyze[MigrationService.analyze]
@@ -47,7 +47,7 @@ flowchart TB
     Apply --> CL
 ```
 
-## GateForge product phases
+## ApiShift product phases
 
 | Phase | Capability |
 |-------|------------|
@@ -63,11 +63,11 @@ flowchart TB
 | Repo | Input | Output |
 |------|-------|--------|
 | 3scaleextract | Admin API credentials | `export/` directory + Markdown report |
-| gateforge | 3scale products (live or export) | Kuadrant YAML applied to cluster |
+| apishift | 3scale products (live or export) | Kuadrant YAML applied to cluster |
 | rhcl-ai | — | Docs, skills, templates, contracts |
 
 ## PO milestones
 
 1. **M1** — Tests + CI in both code repos
-2. **M2** — Offline export v1 import in GateForge
+2. **M2** — Offline export v1 import in ApiShift
 3. **M3** — Automated E2E lab (seed → export → analyze)

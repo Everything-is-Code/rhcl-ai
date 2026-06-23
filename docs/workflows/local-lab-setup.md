@@ -7,7 +7,7 @@ Local environment for RHCL development with all three repos.
 ```bash
 mkdir rhcl && cd rhcl
 git clone https://github.com/Everything-is-Code/3scaleextract.git
-git clone https://github.com/Everything-is-Code/gateforge.git
+git clone https://github.com/Everything-is-Code/apishift.git
 git clone https://github.com/Everything-is-Code/rhcl-ai.git
 ./rhcl-ai/scripts/setup-rhcl-workspace.sh   # optional: sync .cursor
 ```
@@ -37,7 +37,7 @@ go build -o bin/threescale-visualize ./cmd/threescale-visualize
 go test ./...
 ```
 
-## GateForge
+## ApiShift
 
 ### Prerequisites
 
@@ -46,7 +46,7 @@ go test ./...
 - Podman (local compose)
 
 ```bash
-cd gateforge
+cd apishift
 cp .env.example .env
 # Edit THREESCALE_*, OPENAI/LiteLLM, kubeconfig as needed
 ./scripts/local-up.sh

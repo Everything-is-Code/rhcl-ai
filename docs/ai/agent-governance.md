@@ -12,7 +12,7 @@ What we adopt from mature **agent-first** repos (reference: `lock_code_manager`)
 | **Thin CLAUDE.md** | Points to AGENTS.md | [CLAUDE.md](../../CLAUDE.md) |
 | **Operational rules** | "Run pytest before handback", pre-commit | Per-stack tests before handback (`go test`, `mvn test`) |
 | **Git conventions** | No amend post-PR, tests with code | Same in AGENTS.md |
-| **Multi-repo workspace** | `../home-assistant/`, `../frontend/` | `rhcl/` with 3scaleextract, gateforge, rhcl-ai |
+| **Multi-repo workspace** | `../home-assistant/`, `../frontend/` | `rhcl/` with 3scaleextract, apishift, rhcl-ai |
 | **Setup script** | `scripts/setup` | [setup-rhcl-workspace.sh](../setup-rhcl-workspace.sh) |
 | **Structured PR template** | Change type + breaking change | [pull_request_template.md](../../templates/github/.github/pull_request_template.md) |
 | **No blank issues** | `blank_issues_enabled: false` | [config.yml](../../templates/github/.github/ISSUE_TEMPLATE/config.yml) |
@@ -25,9 +25,9 @@ What we adopt from mature **agent-first** repos (reference: `lock_code_manager`)
 | LCM practice | Why not identical in RHCL |
 |--------------|---------------------------|
 | **pre-commit / prek** | Three stacks (Go, Java, TS); CI per repo |
-| **release-drafter + auto-merge** | rhcl-ai is docs; releases in 3scaleextract/gateforge separately |
-| **File-based labeler** | Useful in gateforge/3scaleextract; optional post-M1 |
-| **Codecov + mypy matrix** | Python-specific; gateforge uses Maven, 3scaleextract golangci-lint (EXT-4) |
+| **release-drafter + auto-merge** | rhcl-ai is docs; releases in 3scaleextract/apishift separately |
+| **File-based labeler** | Useful in apishift/3scaleextract; optional post-M1 |
+| **Codecov + mypy matrix** | Python-specific; apishift uses Maven, 3scaleextract golangci-lint (EXT-4) |
 | **Dependabot** | Recommended later per code repo |
 
 ## Optional roadmap (post-M1)

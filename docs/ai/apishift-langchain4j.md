@@ -1,13 +1,13 @@
-# GateForge — LangChain4j and AI
+# ApiShift — LangChain4j and AI
 
-GateForge uses **LangChain4j** (Quarkus extension) for post-generation analysis and assistant chat.
+ApiShift uses **LangChain4j** (Quarkus extension) for post-generation analysis and assistant chat.
 
 ## Components
 
 | Class | Role |
 |-------|------|
 | `MigrationAgent` | Registered AI service (`@RegisterAiService`) |
-| `GateForgeTools` | `@Tool` methods — cluster/3scale context |
+| `ApiShiftTools` | `@Tool` methods — cluster/3scale context |
 | `ChatResource` | REST `/api/chat` — manual context injection |
 
 ## Current mode: context injection (not RAG)
@@ -26,12 +26,12 @@ Typical variables (Helm / `.env`):
 
 - `QUARKUS_LANGCHAIN4J_OPENAI_API_KEY`
 - `QUARKUS_LANGCHAIN4J_OPENAI_BASE_URL` (LiteLLM-compatible)
-- Default model documented in gateforge README (deepseek-r1-distill-qwen-14b in lab)
+- Default model documented in apishift README (deepseek-r1-distill-qwen-14b in lab)
 
 ## Known limitations
 
-- `GateForgeTools` has `@Tool` but **is not in an autonomous agentic loop** in chat.
-- MCP server exists separately — see [mcp-tools-gateforge.md](mcp-tools-gateforge.md).
+- `ApiShiftTools` has `@Tool` but **is not in an autonomous agentic loop** in chat.
+- MCP server exists separately — see [mcp-tools-apishift.md](mcp-tools-apishift.md).
 
 ## Developer guidelines
 

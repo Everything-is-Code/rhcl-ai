@@ -1,9 +1,9 @@
 ---
-name: gateforge-migration
-description: Work on GateForge MigrationService, kuadrantctl, gateway strategies shared/dual/dedicated, AuthPolicy, RateLimitPolicy, HTTPRoute. Use when changing 3scale to Kuadrant migration in gateforge.
+name: apishift-migration
+description: Work on ApiShift MigrationService, kuadrantctl, gateway strategies shared/dual/dedicated, AuthPolicy, RateLimitPolicy, HTTPRoute. Use when changing 3scale to Kuadrant migration in apishift.
 ---
 
-# GateForge Migration
+# ApiShift Migration
 
 ## Entry point
 
@@ -45,6 +45,6 @@ Mock `ThreeScaleService` → call `analyze()` → assert:
 
 ## References
 
-- `gateforge/backend/.../MigrationService.java`
-- `gateforge/backend/.../model/ThreeScaleProduct.java`
+- `apishift/backend/.../MigrationService.java`
+- `apishift/backend/.../model/ThreeScaleProduct.java`
 - rhcl-ai/docs/architecture/3scale-to-cl-mapping.md

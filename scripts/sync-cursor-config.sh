@@ -5,8 +5,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE="$(cd "$ROOT/.." && pwd)"
 
-if [[ ! -d "$WORKSPACE/3scaleextract" || ! -d "$WORKSPACE/gateforge" ]]; then
-  echo "Error: run from rhcl/ layout (3scaleextract + gateforge siblings expected)" >&2
+if [[ ! -d "$WORKSPACE/3scaleextract" || ! -d "$WORKSPACE/apishift" ]]; then
+  echo "Error: run from rhcl/ layout (3scaleextract + apishift siblings expected)" >&2
   exit 1
 fi
 

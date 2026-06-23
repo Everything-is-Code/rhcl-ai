@@ -1,6 +1,6 @@
 ## Contexto
 
-GateForge no tiene `src/test/` a pesar de declarar JUnit en `pom.xml`. `MigrationService.analyze()` es el corazón de la migración (~1500 líneas).
+ApiShift no tiene `src/test/` a pesar de declarar JUnit en `pom.xml`. `MigrationService.analyze()` es el corazón de la migración (~1500 líneas).
 
 ## Alcance
 
@@ -13,7 +13,7 @@ Unit tests con Mockito para `MigrationService.analyze()`:
 
 ## Archivos
 
-- `backend/src/test/java/io/gateforge/service/MigrationServiceTest.java`
+- `backend/src/test/java/io/apishift/service/MigrationServiceTest.java`
 
 ## Criterios de aceptación
 
@@ -22,7 +22,7 @@ Unit tests con Mockito para `MigrationService.analyze()`:
 
 ## Referencias
 
-- [rhcl-ai gateforge-migration skill](https://github.com/Everything-is-Code/rhcl-ai)
+- [rhcl-ai apishift-migration skill](https://github.com/Everything-is-Code/rhcl-ai)
 - `MigrationService.java`
 
 **Plan PO:** GF-1 | **Milestone:** M1 - Test foundation
