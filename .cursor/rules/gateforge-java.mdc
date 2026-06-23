@@ -14,3 +14,11 @@ alwaysApply: false
 - CI: do not use `-DskipTests` in `.github/workflows/build-push-quay.yml`.
 - Auth modes: API Key → AuthPolicy apiKey; OIDC → AuthPolicy jwt with `issuerUrl`.
 - Write code, comments, and docs in English.
+
+## Logging (JBoss Logging)
+
+- Logger: `org.jboss.logging.Logger` — never `java.util.logging.Logger` or `LOG.log(Level.*, …)`.
+- Parameterized: `LOG.warnf(e, "msg %s", arg)` / `LOG.debugf(e, "msg %s", arg)` — exception first, no string concat.
+- Sanitize untrusted values: `LogSanitizer.sanitize(value)` before `%s` placeholders (log injection).
+- Prefer specific catch types over `catch (Exception e)` when the failure mode is known.
+- Tests: assert behavior via public APIs; do not reflect private methods.
