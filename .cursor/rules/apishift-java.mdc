@@ -1,12 +1,12 @@
 ---
-description: GateForge conventions — Quarkus, MigrationService, Kuadrant
-globs: gateforge/**/*
+description: ApiShift conventions — Quarkus, MigrationService, Kuadrant
+globs: apishift/**/*
 alwaysApply: false
 ---
 
-# GateForge (Java / Quarkus)
+# ApiShift (Java / Quarkus)
 
-- Backend: `gateforge/backend/src/main/java/io/gateforge/`
+- Backend: `apishift/backend/src/main/java/io/apishift/`
 - Product model: `ThreeScaleProduct.java` — target for offline import.
 - Migration core: `MigrationService.java` — strategies `shared`, `dual`, `dedicated`.
 - Generated resources: HTTPRoute, AuthPolicy, RateLimitPolicy, APIProduct, APIKey (Kuadrant v1).

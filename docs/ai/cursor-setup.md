@@ -12,11 +12,11 @@ rhcl-ai/
 └── .cursor/
     ├── rules/                # Persistent rules (.mdc)
     │   ├── rhcl-global.mdc   # Always active (whole program)
-    │   ├── gateforge-java.mdc
+    │   ├── apishift-java.mdc
     │   └── 3scaleextract-go.mdc
     └── skills/               # Agent-invokable skills
         ├── pr-review-rhcl/
-        ├── gateforge-migration/
+        ├── apishift-migration/
         ├── 3scale-export-schema/
         └── lab-pipeline-seed-export-migrate/
 ```
@@ -24,7 +24,7 @@ rhcl-ai/
 | Rule | When it applies |
 |------|-----------------|
 | `rhcl-global.mdc` | **Always** (`alwaysApply: true`) |
-| `gateforge-java.mdc` | Files under `gateforge/**` |
+| `apishift-java.mdc` | Files under `apishift/**` |
 | `3scaleextract-go.mdc` | Files under `3scaleextract/**` |
 
 ---
@@ -36,7 +36,7 @@ Cursor reads `.cursor/rules/` from the **workspace root** you have open. Use a p
 ```
 rhcl/                          ← open THIS folder in Cursor
 ├── 3scaleextract/
-├── gateforge/
+├── apishift/
 ├── rhcl-ai/
 └── .cursor/                   ← linked or copied rules/skills (see below)
     ├── rules/
@@ -48,7 +48,7 @@ Clone repos:
 ```bash
 mkdir rhcl && cd rhcl
 git clone https://github.com/Everything-is-Code/3scaleextract.git
-git clone https://github.com/Everything-is-Code/gateforge.git
+git clone https://github.com/Everything-is-Code/apishift.git
 git clone https://github.com/Everything-is-Code/rhcl-ai.git
 ```
 
@@ -102,21 +102,21 @@ Re-run after each `git pull` in `rhcl-ai` when using copy (not symlink).
 
 ---
 
-## Option C — Single repo open (gateforge or 3scaleextract)
+## Option C — Single repo open (apishift or 3scaleextract)
 
-If you open only `gateforge/` or `3scaleextract/` as the workspace:
+If you open only `apishift/` or `3scaleextract/` as the workspace:
 
 1. Copy relevant rules into that repo:
 
 ```bash
-# From gateforge/
+# From apishift/
 mkdir -p .cursor/rules .cursor/skills
 cp ../rhcl-ai/.cursor/rules/rhcl-global.mdc .cursor/rules/
-cp ../rhcl-ai/.cursor/rules/gateforge-java.mdc .cursor/rules/
+cp ../rhcl-ai/.cursor/rules/apishift-java.mdc .cursor/rules/
 cp -r ../rhcl-ai/.cursor/skills/* .cursor/skills/
 ```
 
-2. Adjust glob in `gateforge-java.mdc` from `gateforge/**/*` to `**/*` if needed.
+2. Adjust glob in `apishift-java.mdc` from `apishift/**/*` to `**/*` if needed.
 
 3. Copy or symlink `AGENTS.md` to the repo root.
 
@@ -128,9 +128,9 @@ cp -r ../rhcl-ai/.cursor/skills/* .cursor/skills/
 2. In Cursor: **Settings → Cursor Settings → Rules** (or **Rules** in the Agent sidebar).
 3. You should see:
    - `rhcl-global` — Always
-   - `gateforge-java` — when editing files under `gateforge/`
+   - `apishift-java` — when editing files under `apishift/`
    - `3scaleextract-go` — when editing files under `3scaleextract/`
-4. Open `gateforge/backend/.../MigrationService.java` and confirm `gateforge-java` is active.
+4. Open `apishift/backend/.../MigrationService.java` and confirm `apishift-java` is active.
 
 ### Quick chat test
 
@@ -149,7 +149,7 @@ Skills live in `.cursor/skills/<name>/SKILL.md`. Cursor discovers them via front
 | Skill | Typical invocation |
 |-------|-------------------|
 | `pr-review-rhcl` | "Review this PR against RHCL standards" |
-| `gateforge-migration` | "Add tests for MigrationService.analyze" |
+| `apishift-migration` | "Add tests for MigrationService.analyze" |
 | `3scale-export-schema` | "Parse this export v1 manifest.json" |
 | `lab-pipeline-seed-export-migrate` | "Run seed → export → visualize pipeline" |
 
@@ -178,7 +178,7 @@ Reference skills with `@` if your Cursor version supports it.
 | Problem | Fix |
 |---------|-----|
 | No rules in Settings | Workspace is a subrepo; open parent `rhcl/` |
-| Rules not applied to Go/Java files | Globs assume `rhcl/` root; check `gateforge/**`, `3scaleextract/**` |
+| Rules not applied to Go/Java files | Globs assume `rhcl/` root; check `apishift/**`, `3scaleextract/**` |
 | Symlink fails on Windows | Option B (copy) or admin PowerShell |
 | Skills not invoked | Confirm `.cursor/skills/` at workspace root, not only inside unlinked `rhcl-ai/` |
 | Agent ignores export schema | Open an export file or mention `@3scale-export-schema` |

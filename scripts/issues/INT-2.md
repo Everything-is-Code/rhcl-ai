@@ -1,6 +1,6 @@
 ## Contexto
 
-GateForge hoy solo descubre 3scale vía Admin API live. Se necesita importar export offline generado por `threescale-export` (schema v1.0).
+ApiShift hoy solo descubre 3scale vía Admin API live. Se necesita importar export offline generado por `threescale-export` (schema v1.0).
 
 ## Alcance
 

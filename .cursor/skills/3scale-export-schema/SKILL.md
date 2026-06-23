@@ -47,7 +47,7 @@ With `--redact-secrets`: values `***REDACTED***` for keys like `access_token`, `
 
 ## Reference fixture
 
-`3scaleextract/internal/visualize/testdata/export-minimal/` — use for GateForge tests (INT-5).
+`3scaleextract/internal/visualize/testdata/export-minimal/` — use for ApiShift tests (INT-5).
 
 ## Source code
 

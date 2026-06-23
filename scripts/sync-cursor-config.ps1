@@ -4,8 +4,8 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Workspace = Split-Path -Parent $Root
 
-if (-not (Test-Path "$Workspace\3scaleextract") -or -not (Test-Path "$Workspace\gateforge")) {
-    Write-Error "Expected rhcl/ layout with 3scaleextract and gateforge as siblings."
+if (-not (Test-Path "$Workspace\3scaleextract") -or -not (Test-Path "$Workspace\apishift")) {
+    Write-Error "Expected rhcl/ layout with 3scaleextract and apishift as siblings."
 }
 
 if (Test-Path "$Workspace\.cursor") {

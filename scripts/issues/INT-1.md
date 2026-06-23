@@ -13,6 +13,6 @@ Publicar documentación del contrato export v1 y mapping 3scale → Connectivity
 ## Cross-links
 
 - Implementación export: [Everything-is-Code/3scaleextract](https://github.com/Everything-is-Code/3scaleextract)
-- Consumidor: [Everything-is-Code/gateforge](https://github.com/Everything-is-Code/gateforge) (INT-2/3)
+- Consumidor: [Everything-is-Code/apishift](https://github.com/Everything-is-Code/apishift) (INT-2/3)
 
 **Plan PO:** INT-1 | **Milestone:** M2 - Integration offline

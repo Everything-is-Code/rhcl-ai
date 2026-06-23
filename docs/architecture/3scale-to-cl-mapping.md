@@ -1,10 +1,10 @@
 # Mapping 3scale → Connectivity Link (Kuadrant)
 
-Reference for GateForge `MigrationService` and future offline import from export v1.
+Reference for ApiShift `MigrationService` and future offline import from export v1.
 
-## GateForge intermediate model
+## ApiShift intermediate model
 
-`ThreeScaleProduct` (`gateforge/backend/.../model/ThreeScaleProduct.java`):
+`ThreeScaleProduct` (`apishift/backend/.../model/ThreeScaleProduct.java`):
 
 | Field | Export v1 source |
 |-------|------------------|
@@ -29,14 +29,14 @@ Reference for GateForge `MigrationService` and future offline import from export
 ### OIDC issuer
 
 - Prefer `oidc_issuer_endpoint` from export/proxy.
-- If missing: GateForge emits **warning** and uses placeholder `https://sso.example.com/realms/api`.
+- If missing: ApiShift emits **warning** and uses placeholder `https://sso.example.com/realms/api`.
 - **Pre-apply action:** configure real IdP issuer (Keycloak/RH-SSO).
 
 ## 3scale policies → Kuadrant
 
-GateForge generates a subset today; 3scale policies in export are reference for manual migration or future rules:
+ApiShift generates a subset today; 3scale policies in export are reference for manual migration or future rules:
 
-| 3scale policy (seed) | GateForge migration status |
+| 3scale policy (seed) | ApiShift migration status |
 |----------------------|----------------------------|
 | `cors` | Not auto-generated — consider HTTPRoute filters / Envoy |
 | `jwt_claim_check` | Partial via OIDC AuthPolicy |
@@ -52,7 +52,7 @@ GateForge generates a subset today; 3scale policies in export are reference for 
 | `backends/{sn}.json` → `private_endpoint` | HTTPRoute BackendRef / ServiceEntry |
 | `backend_usages.json` → path prefix | HTTPRoute rules by path |
 
-Multi-backend (`seed_multi_backend`): GateForge **does not use kuadrantctl** for HTTPRoute; manual YAML with multiple rules.
+Multi-backend (`seed_multi_backend`): ApiShift **does not use kuadrantctl** for HTTPRoute; manual YAML with multiple rules.
 
 ## Gateway strategies
 
@@ -72,7 +72,7 @@ APIProduct         → Kuadrant API definition
 APIKey             → credentials (API Key mode)
 ```
 
-Common labels: `app.kubernetes.io/managed-by: gateforge`, `gateforge.io/product: {systemName}`.
+Common labels: `app.kubernetes.io/managed-by: apishift`, `apishift.io/product: {systemName}`.
 
 ## Reference seed products
 
@@ -85,7 +85,7 @@ Common labels: `app.kubernetes.io/managed-by: gateforge`, `gateforge.io/product:
 
 ## Integration acceptance criteria (INT-2/3)
 
-Given seed product export with `--redact-secrets`, GateForge `analyze()` without Admin API produces a plan equivalent to the live flow for auth mode and resource count by kind.
+Given seed product export with `--redact-secrets`, ApiShift `analyze()` without Admin API produces a plan equivalent to the live flow for auth mode and resource count by kind.
 
 ## Code references
 

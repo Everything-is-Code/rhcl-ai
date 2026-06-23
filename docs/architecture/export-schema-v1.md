@@ -82,7 +82,7 @@ export/
 
 `access_token`, `client_secret`, `secret`, `api_key`, `user_key`, `app_key`, `provider_key` → value `***REDACTED***`.
 
-## Validation (GateForge import)
+## Validation (ApiShift import)
 
 1. Read `manifest.json`; reject if `schema_version != "1.0"`.
 2. Verify `products/` is non-empty when `product_count > 0`.
@@ -93,7 +93,7 @@ export/
 
 Canonical path: `3scaleextract/internal/visualize/testdata/export-minimal/`
 
-Use as versioned tarball for GateForge tests (issue INT-5).
+Use as versioned tarball for ApiShift tests (issue INT-5).
 
 ## Schema evolution
 

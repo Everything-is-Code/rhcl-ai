@@ -18,7 +18,7 @@ We intentionally deferred several practices during RHCL bootstrap (M1 focus: tes
 
 ### 1. Branch protection on default branch
 
-**Done (2026-06-10):** `main` protected on rhcl-ai, 3scaleextract, gateforge — PR required, 1 approval, no force push/deletion. Admins can bypass.
+**Done (2026-06-10):** `main` protected on rhcl-ai, 3scaleextract, apishift — PR required, 1 approval, no force push/deletion. Admins can bypass.
 
 Phase 2 (after GF-3 / EXT-4): add required CI status checks.
 
@@ -29,7 +29,7 @@ Phase 2 (after GF-3 / EXT-4): add required CI status checks.
 | Repo | Required checks (target) |
 |------|--------------------------|
 | 3scaleextract | `go test ./...` job name from CI |
-| gateforge | `mvn test` job (new) + existing build job optional |
+| apishift | `mvn test` job (new) + existing build job optional |
 | rhcl-ai | markdown/yaml lint (lightweight) |
 
 **From LCM:** explicit check list in auto-merge workflow (`MUST_PASS`, `IF_RUN_PASS`).
@@ -47,12 +47,12 @@ Phase 2 (after GF-3 / EXT-4): add required CI status checks.
 | Label | Paths |
 |-------|-------|
 | `go` | `3scaleextract/**/*.go`, `go.mod` |
-| `java` | `gateforge/backend/**/*.java`, `pom.xml` |
-| `frontend` | `gateforge/frontend/**` |
+| `java` | `apishift/backend/**/*.java`, `pom.xml` |
+| `frontend` | `apishift/frontend/**` |
 | `github-config` | `.github/**` |
 | `documentation` | `**/*.md`, `docs/**` |
 
-**Repos:** 3scaleextract, gateforge (not critical for rhcl-ai).
+**Repos:** 3scaleextract, apishift (not critical for rhcl-ai).
 
 ---
 
@@ -73,7 +73,7 @@ Optional: Codecov upload (public repos).
 
 ---
 
-### 5. GateForge CI test job
+### 5. ApiShift CI test job
 
 **Issue:** GF-3
 
@@ -94,7 +94,7 @@ Optional: Codecov upload (public repos).
 | Repo | Ecosystems |
 |------|------------|
 | 3scaleextract | gomod, github-actions |
-| gateforge | maven, npm, github-actions |
+| apishift | maven, npm, github-actions |
 | rhcl-ai | github-actions |
 
 **Policy:** patch/minor auto-merge only after branch protection + CI (copy LCM `repository.yaml` auto-merge logic).
@@ -105,7 +105,7 @@ Optional: Codecov upload (public repos).
 
 **LCM reference:** `.github/release-drafter.yml` + `release-drafter/release-drafter@v7`
 
-**Repos:** 3scaleextract (semver tags already), gateforge (Quay tags).
+**Repos:** 3scaleextract (semver tags already), apishift (Quay tags).
 
 **Categories:** enhancement, fix, documentation, dependencies, breaking-change.
 
@@ -158,7 +158,7 @@ Consume from each product repo via `uses: Everything-is-Code/rhcl-ai/...` (or co
 |-------|-------|
 | rhcl-ai only | markdownlint, yamllint on templates |
 | 3scaleextract | golangci-lint, gofmt |
-| gateforge | spotless (Java), eslint (frontend) — heavier |
+| apishift | spotless (Java), eslint (frontend) — heavier |
 
 **Recommendation:** optional local hooks; **required checks stay in CI** (LCM uses both).
 
@@ -186,7 +186,7 @@ Consume from each product repo via `uses: Everything-is-Code/rhcl-ai/...` (or co
 
 **LCM reference:** `github/issue-labeler` + `.github/issue-labeler.yml`
 
-**Use case:** auto-label `area/integration` when issue body mentions "export" + "gateforge".
+**Use case:** auto-label `area/integration` when issue body mentions "export" + "apishift".
 
 Low priority — manual PO labels work at current team size.
 

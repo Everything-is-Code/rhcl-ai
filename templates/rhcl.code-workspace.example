@@ -5,8 +5,8 @@
       "path": "./3scaleextract"
     },
     {
-      "name": "gateforge",
-      "path": "./gateforge"
+      "name": "apishift",
+      "path": "./apishift"
     },
     {
       "name": "rhcl-ai",

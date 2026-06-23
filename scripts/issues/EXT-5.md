@@ -1,6 +1,6 @@
 ## Alcance
 
-1. Agregar `LICENSE` (Apache 2.0 alineado con gateforge/rhcl-ai)
+1. Agregar `LICENSE` (Apache 2.0 alineado con apishift/rhcl-ai)
 2. Actualizar `go.mod` module path de `github.com/fmeneses/3scaleextract` a `github.com/Everything-is-Code/3scaleextract`
 3. Actualizar imports internos y README
 

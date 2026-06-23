@@ -1,6 +1,6 @@
 ---
 name: lab-pipeline-seed-export-migrate
-description: Run lab pipeline seed, export, visualize, and GateForge migrate. Use for demos, E2E, and validating seed_api_key, seed_oidc, seed_app_id, seed_multi_backend fixtures.
+description: Run lab pipeline seed, export, visualize, and ApiShift migrate. Use for demos, E2E, and validating seed_api_key, seed_oidc, seed_app_id, seed_multi_backend fixtures.
 ---
 
 # Lab Pipeline: Seed → Export → Visualize → Migrate
@@ -38,16 +38,16 @@ go build -o bin/threescale-visualize ./cmd/threescale-visualize
 bin/threescale-visualize ./export -o ./report
 ```
 
-## Step 4 — GateForge (live today / offline future)
+## Step 4 — ApiShift (live today / offline future)
 
-**Today:** GateForge discovers products via Admin API configured in Settings.
+**Today:** ApiShift discovers products via Admin API configured in Settings.
 
 **Future (INT-2/3):** `POST /api/migration/import-export` with export v1 directory.
 
-**Local GateForge:**
+**Local ApiShift:**
 
 ```bash
-cd gateforge
+cd apishift
 cp .env.example .env   # configure 3scale + cluster
 ./scripts/local-up.sh  # Podman compose
 # UI http://localhost:4200 → Migration Wizard

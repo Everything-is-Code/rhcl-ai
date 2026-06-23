@@ -13,25 +13,25 @@ Guidance for **all coding agents** (Cursor, Claude Code, Codex, etc.) in the **R
 - Architecture docs, workflows, and GitHub templates in `rhcl-ai`
 - Code identifiers, comments, commit messages, PR descriptions, and GitHub issues
 
-User-facing product READMEs in sibling repos must also be English — track via [3scaleextract#11](https://github.com/Everything-is-Code/3scaleextract/issues/11) and [gateforge#21](https://github.com/Everything-is-Code/gateforge/issues/21).
+User-facing product READMEs in sibling repos must also be English — track via [3scaleextract#11](https://github.com/Everything-is-Code/3scaleextract/issues/11) and [apishift#21](https://github.com/Everything-is-Code/apishift/issues/21).
 
 ## Overview
 
 | Repo | Stack | Role |
 |------|-------|------|
 | [3scaleextract](https://github.com/Everything-is-Code/3scaleextract) | Go 1.22 | Hybrid export, lab seed, visualize |
-| [gateforge](https://github.com/Everything-is-Code/gateforge) | Java 17 / Quarkus, Angular 19 | Migration, Kuadrant apply/revert |
+| [apishift](https://github.com/Everything-is-Code/apishift) | Java 17 / Quarkus, Angular 19 | Migration, Kuadrant apply/revert |
 | **rhcl-ai** | Markdown, Cursor rules/skills | Cross-cutting docs, templates, AI guidelines |
 
 ## Follow these rules always
 
 - `git` and `gh` commands are **approved** for agent automation.
 - **Before handing back Go changes** (`3scaleextract`): run `go test ./...` and fix failures.
-- **Before handing back Java changes** (`gateforge/backend`): run `mvn test` and fix failures.
-- **Before handing back Angular changes** (`gateforge/frontend`): run `npm test` when relevant specs exist.
+- **Before handing back Java changes** (`apishift/backend`): run `mvn test` and fix failures.
+- **Before handing back Angular changes** (`apishift/frontend`): run `npm test` when relevant specs exist.
 - **When creating a PR**: always use [templates/github/.github/pull_request_template.md](templates/github/.github/pull_request_template.md).
 - **Never commit secrets**: 3scale tokens, kubeconfigs, OIDC client secrets, local `.env` files.
-- **Export contract changes** (`schema_version`): update rhcl-ai + tests in 3scaleextract and gateforge.
+- **Export contract changes** (`schema_version`): update rhcl-ai + tests in 3scaleextract and apishift.
 - **Cursor workspace**: [docs/ai/cursor-setup.md](docs/ai/cursor-setup.md) · bootstrap [scripts/setup-rhcl-workspace.sh](scripts/setup-rhcl-workspace.sh)
 
 ### Git conventions
@@ -53,7 +53,7 @@ User-facing product READMEs in sibling repos must also be English — track via 
 
 ## Workspace layout
 
-Open parent directory **`rhcl/`** in Cursor (`3scaleextract/`, `gateforge/`, `rhcl-ai/`, `.cursor/` synced from rhcl-ai). Details: [docs/ai/cursor-setup.md](docs/ai/cursor-setup.md).
+Open parent directory **`rhcl/`** in Cursor (`3scaleextract/`, `apishift/`, `rhcl-ai/`, `.cursor/` synced from rhcl-ai). Details: [docs/ai/cursor-setup.md](docs/ai/cursor-setup.md).
 
 ## Architecture (summary)
 
@@ -62,7 +62,7 @@ Full docs: [docs/architecture/](docs/architecture/).
 ```mermaid
 flowchart LR
     Seed[threescale-seed] --> Export[threescale-export]
-    Export -->|manifest v1.0| Import[GateForge import offline]
+    Export -->|manifest v1.0| Import[ApiShift import offline]
     Import --> Analyze[MigrationService.analyze]
     Analyze --> Apply[Kuadrant apply]
 ```
@@ -73,11 +73,11 @@ flowchart LR
 | Export contract | [export-schema-v1.md](docs/architecture/export-schema-v1.md) |
 | 3scale → CL mapping | [3scale-to-cl-mapping.md](docs/architecture/3scale-to-cl-mapping.md) |
 
-Key entry points: `MigrationService` / `ThreeScaleService` (gateforge) · `internal/export` / `internal/seed` (3scaleextract) · export `schema_version` **1.0**.
+Key entry points: `MigrationService` / `ThreeScaleService` (apishift) · `internal/export` / `internal/seed` (3scaleextract) · export `schema_version` **1.0**.
 
 ## Code style
 
-Repo-specific rules in `.cursor/rules/` (`gateforge-java.mdc`, `3scaleextract-go.mdc`, `rhcl-global.mdc`). Per-stack conventions also in each repo README.
+Repo-specific rules in `.cursor/rules/` (`apishift-java.mdc`, `3scaleextract-go.mdc`, `rhcl-global.mdc`). Per-stack conventions also in each repo README.
 
 ## Testing philosophy
 
@@ -87,18 +87,18 @@ Repo-specific rules in `.cursor/rules/` (`gateforge-java.mdc`, `3scaleextract-go
 |------|------|--------------|
 | 3scaleextract seed | `admin.Client` HTTP | Seeder logic, fixtures |
 | 3scaleextract export | Admin API + toolbox | `export.Service` orchestration |
-| gateforge | `ThreeScaleService`, K8s client | `MigrationService.analyze()` |
-| gateforge frontend | `HttpClient` / `ApiService` | Wizard components |
+| apishift | `ThreeScaleService`, K8s client | `MigrationService.analyze()` |
+| apishift frontend | `HttpClient` / `ApiService` | Wizard components |
 
 - 3scaleextract integration tests: `integration` tag (EXT-3), not default CI.
-- GateForge backend has minimal unit tests today (`PrerequisiteCatalogServiceTest`); **P0 (GF-1, GF-3)**: `MigrationService` coverage and CI without `-DskipTests`.
+- ApiShift backend has minimal unit tests today (`PrerequisiteCatalogServiceTest`); **P0 (GF-1, GF-3)**: `MigrationService` coverage and CI without `-DskipTests`.
 
 ## PO priorities
 
 | Priority | Area |
 |----------|------|
-| P0 | GateForge tests (MigrationService, CI without skipTests) |
-| P1 | Offline export → GateForge integration |
+| P0 | ApiShift tests (MigrationService, CI without skipTests) |
+| P1 | Offline export → ApiShift integration |
 | P2 | E2E lab, visualize metrics, import UI |
 | P3 | Hygiene (LICENSE, module path, templates, English docs) |
 
@@ -109,7 +109,7 @@ Milestones: **M1** Test foundation · **M2** Integration offline · **M3** E2E l
 | Skill | When |
 |-------|------|
 | `lab-pipeline-seed-export-migrate` | Lab, demos, E2E |
-| `gateforge-migration` | MigrationService, kuadrantctl |
+| `apishift-migration` | MigrationService, kuadrantctl |
 | `3scale-export-schema` | Export v1, parser, fixtures |
 | `pr-review-rhcl` | PR review |
 
@@ -123,6 +123,6 @@ Milestones: **M1** Test foundation · **M2** Integration offline · **M3** E2E l
 ## External references
 
 - [3scaleextract README](https://github.com/Everything-is-Code/3scaleextract)
-- [gateforge README](https://github.com/Everything-is-Code/gateforge)
+- [apishift README](https://github.com/Everything-is-Code/apishift)
 - [Agent governance](docs/ai/agent-governance.md)
 - Toolbox: `registry.redhat.io/3scale-amp2/toolbox-rhel9:3scale2.16`

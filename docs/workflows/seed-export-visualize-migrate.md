@@ -4,7 +4,7 @@ End-to-end validation pipeline for the RHCL program.
 
 ## Goal
 
-Verify lab fixtures in 3scale export correctly and GateForge can analyze them (live today; offline with INT-2/3).
+Verify lab fixtures in 3scale export correctly and ApiShift can analyze them (live today; offline with INT-2/3).
 
 ## Quick script (3scaleextract)
 
@@ -28,14 +28,14 @@ Review:
 - Mermaid topology diagram
 - Backend ↔ product references
 
-## GateForge — live flow (current)
+## ApiShift — live flow (current)
 
-1. Configure the same 3scale URL/token in GateForge Settings.
+1. Configure the same 3scale URL/token in ApiShift Settings.
 2. Migration Wizard → select `seed_*` products.
 3. Strategy `shared` → Analyze → review plan and OIDC warnings.
 4. (Optional) Apply on lab cluster with Connectivity Link installed.
 
-## GateForge — offline flow (planned INT-2/3)
+## ApiShift — offline flow (planned INT-2/3)
 
 ```http
 POST /api/migration/import-export
@@ -51,7 +51,7 @@ Wizard continues with parsed products without Admin API.
 - [ ] Seed 4 products without error
 - [ ] Export `incomplete: false`
 - [ ] Visualize report generated
-- [ ] GateForge analyze produces AuthPolicy per auth mode
+- [ ] ApiShift analyze produces AuthPolicy per auth mode
 - [ ] OIDC warning when issuer is placeholder
 - [ ] `seed_multi_backend` generates multi-rule HTTPRoute (no kuadrantctl)
 
@@ -61,7 +61,7 @@ Wizard continues with parsed products without Admin API.
 |---------|--------|
 | Toolbox pull failed | `docker login registry.redhat.io` |
 | Export incomplete | Check Admin token permissions |
-| GateForge missing products | Verify `THREESCALE_ADMIN_URL` matches export |
+| ApiShift missing products | Verify `THREESCALE_ADMIN_URL` matches export |
 | OIDC warning | Expected when seed uses fictional issuer |
 
 ## References
